@@ -5,23 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="TNEcjb2oktfBAQmIShEiMNOW7OT8zawBptfBdCg35Bc" />
 <title>powerOFF: find the disconnect, fast</title>
-<meta name="description" content="powerOFF shows first responders where to cut, unplug or disconnect on 855 gas, hybrid and electric vehicles, and in what order. Coming soon to the App Store.">
+<meta name="description" content="powerOFF shows first responders where to cut, unplug or disconnect on 878 gas, hybrid and electric vehicles, and in what order. Available on the App Store.">
 <meta name="theme-color" content="#0E1013">
+<link rel="canonical" href="https://poweroffapp.com/">
+<meta name="apple-itunes-app" content="app-id=6756942684">
 <meta property="og:title" content="powerOFF: find the disconnect, fast">
-<meta property="og:description" content="Where to cut, unplug or disconnect on 855 gas, hybrid and electric vehicles, for first responders.">
+<meta property="og:description" content="Where to cut, unplug or disconnect on 878 gas, hybrid and electric vehicles, for first responders.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://poweroffapp.com/">
 <meta property="og:image" content="https://poweroffapp.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The powerOFF icon and the words “Find the disconnect, fast.” beside a silver car.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="preload" href="./fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-Bo6d8nbW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BFJ0Mk9m.css">
+<link rel="preload" href="./fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CiaSLPNE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dq16ZVOV.css">
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div id="markers" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="car" aria-hidden="true">
+	<canvas id="scene"></canvas>
+	<div id="markers"></div>
+</div>
+<div id="flat" aria-hidden="true"></div>
 
 <header class="bar">
 	<a class="brand" href="./" aria-label="powerOFF home">
@@ -29,97 +39,111 @@
 		<span>powerOFF</span>
 	</a>
 	<nav aria-label="Sections">
+		<a href="#ev">Vehicles</a>
 		<a href="#how">How it works</a>
 		<a href="#film">Film</a>
-		<a href="mailto:help@poweroffapp.com">Contact</a>
 	</nav>
+	<a class="button button-small" href="https://apps.apple.com/us/app/poweroff-disconnect-locator/id6756942684">Get the app</a>
 </header>
 
-<main>
-	<section class="hero" data-scene="hero">
+<nav class="rail" aria-label="Scenes">
+	<a href="#top" data-rail="hero"><span>Top</span></a>
+	<a href="#ev" data-rail="ev"><span>Hybrids and EVs</span></a>
+	<a href="#gas" data-rail="gas"><span>Gas cars</span></a>
+	<a href="#views" data-rail="views"><span>Diagrams</span></a>
+	<a href="#how" data-rail="how"><span>How it works</span></a>
+</nav>
+
+<main id="main" tabindex="-1">
+	<section class="scene hero" id="top" data-scene="hero">
 		<div class="hero-copy">
 			<h1>Find the disconnect, fast.</h1>
-			<p class="lede">powerOFF shows first responders where to cut, unplug or disconnect on 855 gas, hybrid and electric vehicles, and in what order.</p>
-			<p class="store">Coming soon to the App Store</p>
+			<div class="slot" aria-hidden="true"></div>
+			<p class="lede">powerOFF shows first responders where to cut, unplug or disconnect on 878 gas, hybrid and electric vehicles, and in what order.</p>
+			<a class="button" href="https://apps.apple.com/us/app/poweroff-disconnect-locator/id6756942684">Download on the App Store</a>
+			<p class="price">One-time purchase, with no subscription, in-app purchases or ads.</p>
+		</div>
+		<a class="cue" href="#ev">Scroll<svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+	</section>
+
+	<section class="scene story" id="ev" data-scene="ev" aria-labelledby="ev-title">
+		<div class="caption">
+			<h2 id="ev-title">Hybrids and EVs don’t all shut down the same way.</h2>
+			<div class="slot" aria-hidden="true"></div>
+			<p class="lead">Cut loop? Service plug? 12-volt in the trunk?</p>
+			<p class="note">Real entries from the app’s list, with each place to act numbered the way the app shows it.</p>
+			<div class="picker" data-picker="ev" data-controls="the hybrids and EVs" data-vehicles="model3 id4 lightning buzz i8" data-label="Vehicle"></div>
+			<div class="vehicles"></div>
 		</div>
 	</section>
 
-	<section class="story" data-scene="tesla" style="--screens: 2.4">
-		<div class="sticky">
-			<div class="caption">
-				<h2>Hybrids and EVs don’t all shut down the same way.</h2>
-				<div class="vehicles" data-vehicles="model3"></div>
+	<section class="scene story" id="gas" data-scene="gas" aria-labelledby="gas-title">
+		<div class="caption">
+			<h2 id="gas-title">Gas cars with hidden batteries, too.</h2>
+			<div class="slot" aria-hidden="true"></div>
+			<div class="picker" data-picker="gas" data-controls="the gas cars" data-vehicles="mclass lucerne" data-label="Vehicle"></div>
+			<div class="vehicles"></div>
+		</div>
+	</section>
+
+	<section class="scene story" id="views" data-scene="views" aria-labelledby="views-title">
+		<div class="caption">
+			<h2 id="views-title">Clear diagrams. Step-by-step instructions.</h2>
+			<div class="slot" aria-hidden="true"></div>
+			<div class="picker" data-picker="views" data-controls="the diagrams" data-label="Diagram">
+				<div class="tabs" role="tablist" aria-label="Diagram">
+					<button type="button" role="tab" id="view-tab-side" aria-controls="view-side" data-id="side"><span>Side view</span></button>
+					<button type="button" role="tab" id="view-tab-top" aria-controls="view-top" data-id="top"><span>Top view</span></button>
+				</div>
+			</div>
+			<div class="notes">
+				<p class="note" role="tabpanel" id="view-side" aria-labelledby="view-tab-side" data-panel="side">A side view shows how far along the vehicle each place is.</p>
+				<p class="note" role="tabpanel" id="view-top" aria-labelledby="view-tab-top" data-panel="top">A top view shows which side it is on. The numbers match the steps.</p>
 			</div>
 		</div>
 	</section>
 
-	<section class="story" data-scene="tour" style="--screens: 5">
-		<div class="sticky">
-			<div class="caption">
-				<h2>Cut loop? Service plug? 12-volt in the trunk?</h2>
-				<p class="note">Real entries from the app’s list, with each place to act numbered the way the app shows it.</p>
-				<div class="vehicles" data-vehicles="id4 lightning buzz i8"></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="story" data-scene="gas" style="--screens: 2.6">
-		<div class="sticky">
-			<div class="caption">
-				<h2>Gas cars with hidden batteries, too.</h2>
-				<div class="vehicles" data-vehicles="mclass lucerne"></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="story" data-scene="views" style="--screens: 2.6">
-		<div class="sticky">
-			<div class="caption">
-				<h2>Clear diagrams. Step-by-step instructions.</h2>
-				<p class="note" data-view="side">A side view shows how far along the vehicle each place is.</p>
-				<p class="note" data-view="top">A top view shows which side it is on. The numbers match the steps.</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="howto" id="how" style="--screens: 3.4">
-		<div class="sticky howto-sticky">
-			<div class="howto-grid">
-				<div class="howto-copy">
-					<h2>How it works</h2>
-					<ol class="how">
-						<li data-step="0">
-							<h3>Scan the VIN, or pick the make and model.</h3>
-							<p>Scan the VIN with the phone’s camera, or choose the make, model and year.</p>
-						</li>
-						<li data-step="1">
-							<h3>Follow the steps in order.</h3>
-							<p>Each step carries the number of the place it acts on, so you can match every step to the diagram.</p>
-						</li>
-						<li data-step="2">
-							<h3>See every place to act.</h3>
-							<p>The side and top views mark each place with a number. Amber is a cut point or high voltage. Red is a 12V battery or a service disconnect.</p>
-						</li>
+	<section class="scene howto" id="how" data-scene="how" aria-labelledby="how-title">
+		<div class="howto-grid">
+			<div class="howto-copy">
+				<h2 id="how-title">How it works</h2>
+				<div class="picker" data-picker="how" data-controls="the steps" data-label="Step">
+					<ol class="how" role="tablist" aria-label="Step">
+						<li role="presentation"><button type="button" role="tab" data-id="0">
+							<span class="how-n" aria-hidden="true">1</span>
+							<span class="how-title">Scan the VIN, or pick the make and model.</span>
+							<span class="how-text">Scan the VIN with the phone’s camera, or choose the make, model and year.</span>
+						</button></li>
+						<li role="presentation"><button type="button" role="tab" data-id="1">
+							<span class="how-n" aria-hidden="true">2</span>
+							<span class="how-title">Follow the steps in order.</span>
+							<span class="how-text">Each step carries the number of the place it acts on, so you can match every step to the diagram.</span>
+						</button></li>
+						<li role="presentation"><button type="button" role="tab" data-id="2">
+							<span class="how-n" aria-hidden="true">3</span>
+							<span class="how-title">See every place to act.</span>
+							<span class="how-text">The side and top views mark each place with a number. Amber is a cut point or high voltage. Red is a 12V battery or a service disconnect.</span>
+						</button></li>
 					</ol>
 				</div>
-				<div class="phone-stage">
-					<div class="phone" aria-hidden="true"><div class="phone-screen" id="phone"></div></div>
-				</div>
+			</div>
+			<div class="phone-stage">
+				<div class="phone" aria-hidden="true"><div class="phone-screen" id="phone"></div></div>
 			</div>
 		</div>
 	</section>
 
 	<section class="panel facts">
 		<div class="wrap">
-			<div class="fact"><p class="figure">855</p><p>vehicles, from 48 makes, model years 2000 to 2027</p></div>
+			<div class="fact"><p class="figure">878</p><p>vehicles, from 48 makes, model years 2000 to 2027</p></div>
 			<div class="fact"><p class="figure">Offline</p><p>The vehicle list ships inside the app, and VINs are decoded on the phone, so it works with no signal.</p></div>
 			<div class="fact"><p class="figure">Light</p><p>A built-in flashlight is one tap away.</p></div>
 		</div>
 	</section>
 
-	<section class="panel film" id="film">
+	<section class="panel film" id="film" aria-labelledby="film-title">
 		<div class="wrap">
-			<h2>Watch the film</h2>
+			<h2 id="film-title">Watch the film</h2>
 			<div class="film-frame">
 				<video controls playsinline preload="none" poster="./media/film-poster.jpg">
 					<source src="./media/powerOFF-film.mp4" type="video/mp4">
@@ -128,24 +152,38 @@
 		</div>
 	</section>
 
-	<section class="panel important">
+	<section class="panel important" aria-labelledby="important-title">
 		<div class="wrap">
-			<h2>Important</h2>
+			<h2 id="important-title">Important</h2>
 			<p>While we strive for accuracy and comprehensiveness, it is possible that this app contains mistakes or omissions. Please use utmost caution when dealing with vehicles and their high voltage systems.</p>
 			<p>Due to damage to the vehicle or omission of a disconnect step, the vehicle's electrical system can still be live. Always treat a vehicle as if it is active and exercise extreme caution.</p>
 			<p>POWEROFF is not responsible for any injuries obtained while performing emergency response duties, or any other reason.</p>
 			<p>This is meant to be a helpful quick reference guide to locate voltage sources quicker, not as a replacement for official guides or human intuition.</p>
 		</div>
 	</section>
+
+	<section class="panel closing" aria-labelledby="closing-title">
+		<div class="wrap">
+			<h2 id="closing-title">Find the disconnect, fast.</h2>
+			<a class="button" href="https://apps.apple.com/us/app/poweroff-disconnect-locator/id6756942684">Download on the App Store</a>
+			<p class="price">One-time purchase, with no subscription, in-app purchases or ads.</p>
+			<p class="donation">We donate 10% of our net revenue to the Tunnel to Towers Foundation, which supports first responders, veterans and their families.</p>
+		</div>
+	</section>
 </main>
 
 <footer class="foot">
-	<div class="wrap">
-		<p class="store">Coming soon to the App Store</p>
-		<p>Questions or corrections: <a href="mailto:help@poweroffapp.com">help@poweroffapp.com</a></p>
-		<p><a href="privacy-policy">Privacy policy</a> <a href="terms-of-use">Terms of use</a></p>
-		<p class="small">Vehicle names are used only to identify vehicles. powerOFF is not affiliated with or endorsed by any vehicle maker.</p>
-		<p class="small">© 2026 POWEROFF LLC</p>
+	<div class="wrap foot-grid">
+		<a class="brand" href="./" aria-label="powerOFF home">
+			<img src="./icon.png" width="32" height="32" alt="">
+			<span>powerOFF</span>
+		</a>
+		<div class="foot-text">
+			<p>Questions or corrections: <a href="mailto:help@poweroffapp.com">help@poweroffapp.com</a></p>
+			<p class="foot-links"><a href="privacy-policy">Privacy policy</a><a href="terms-of-use">Terms of use</a></p>
+			<p class="small">Vehicle names are used only to identify vehicles. powerOFF is not affiliated with or endorsed by any vehicle maker.</p>
+			<p class="small">© 2026 POWEROFF LLC</p>
+		</div>
 	</div>
 </footer>
 
