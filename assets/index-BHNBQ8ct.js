@@ -4658,7 +4658,6 @@ void main() {
 	${Ef(`Model`,`Model 3`)}
 	${Ef(`Year`,`Any year`,!0)}
 	<div class="ui-primary">Find Battery Location</div>
-	<p class="ui-tertiary">878 vehicles in the list</p>
 	${Tf}
 	${wf(0)}
 </div>`,Of=()=>{let e=xf.map(e=>e.heading?`<p class="ui-method">${e.line}</p>`:`<div class="ui-step"><span>${e.line}</span>${e.mark?bf(e.mark,$d(vf.points[e.mark-1].kind)):``}</div>`).join(``),t=vf.points.map((e,t)=>{let n=$d(e.kind);return`<div class="ui-place">${bf(t+1,n,24)}<div><p class="ui-answer">${nf(e.zone,vf.style)}</p><p class="ui-kind${n?` hazard`:``}">${n?yf:``}${Qd[e.kind]}</p><p class="ui-foot">${Sf[t]}</p></div></div>`}).join(``);return`
